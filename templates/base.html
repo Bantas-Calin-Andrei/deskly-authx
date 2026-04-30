@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}AuthX - Deskly{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 760px;
+               margin: 30px auto; padding: 0 20px; color: #222; }
+        nav  { background:#1f2937; color:#fff; padding:10px 18px;
+               border-radius:6px; margin-bottom:24px;
+               display:flex; gap:14px; align-items:center; }
+        nav a { color:#fff; text-decoration:none; font-weight:500; }
+        nav a:hover { text-decoration:underline; }
+        .right { margin-left:auto; }
+        h1, h2 { color:#1f2937; }
+        .alert { padding:10px 14px; border-radius:4px; margin:8px 0; }
+        .alert-info    { background:#dbeafe; }
+        .alert-success { background:#d1fae5; }
+        .alert-error   { background:#fee2e2; }
+        form input, form textarea, form select { display:block; width:100%;
+            padding:8px; margin:6px 0 14px; box-sizing:border-box;
+            border:1px solid #d1d5db; border-radius:4px; }
+        button { background:#2563eb; color:#fff; padding:9px 18px;
+                 border:none; border-radius:4px; cursor:pointer; }
+        .mode-banner { padding:6px 12px; border-radius:3px;
+                       font-size:0.85em; font-weight:bold; }
+        .mode-vulnerable { background:#fee2e2; color:#991b1b; }
+        .mode-fixed      { background:#d1fae5; color:#065f46; }
+        table { width:100%; border-collapse:collapse; }
+        th, td { padding:8px; border-bottom:1px solid #e5e7eb; text-align:left; }
+        code { background:#f3f4f6; padding:2px 5px; border-radius:3px; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/tickets/">AuthX – Deskly</a>
+    {% if user.is_authenticated %}
+        <a href="{% url 'ticket_list' %}">Tickets</a>
+        <a href="{% url 'ticket_create' %}">New ticket</a>
+    {% endif %}
+    <span class="right">
+        <span class="mode-banner mode-{{ SECURITY_MODE }}">
+            MODE: {{ SECURITY_MODE|upper }}
+        </span>
+        {% if user.is_authenticated %}
+            &nbsp;Hi, <b>{{ user.username }}</b> ({{ user.role }})
+            <form method="post" action="{% url 'logout' %}" style="display:inline">
+                {% csrf_token %}
+                <button type="submit" style="padding:4px 10px">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a> |
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </span>
+</nav>
+
+{% if messages %}
+  {% for m in messages %}
+    <div class="alert alert-{{ m.tags }}">{{ m }}</div>
+  {% endfor %}
+{% endif %}
+
+{% block content %}{% endblock %}
+
+<hr style="margin-top:40px">
+<small>Deskly / AuthX lab project — Bantas Calin Andrei — Universitatea din București</small>
+</body>
+</html>

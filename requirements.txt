@@ -1,0 +1,5 @@
+Django==4.2.11
+psycopg2-binary==2.9.9
+argon2-cffi==23.1.0
+django-axes==6.4.0
+python-dotenv==1.0.1

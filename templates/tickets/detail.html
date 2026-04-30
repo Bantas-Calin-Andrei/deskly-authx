@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Ticket #{{ t.id }}{% endblock %}
+{% block content %}
+<h1>Ticket #{{ t.id }} — {{ t.title }}</h1>
+<p><b>Severity:</b> {{ t.get_severity_display }} ·
+   <b>Status:</b> {{ t.get_status_display }}</p>
+<p><b>Owner:</b> {{ t.owner.username }} ({{ t.owner.role }})</p>
+<p><b>Created:</b> {{ t.created_at }}<br>
+   <b>Updated:</b> {{ t.updated_at }}</p>
+<hr>
+<pre style="white-space:pre-wrap">{{ t.description }}</pre>
+<p style="margin-top:20px"><a href="{% url 'ticket_list' %}">← Back to list</a></p>
+{% endblock %}
